@@ -1,12 +1,18 @@
-# 🤖 AI Text Summarizer Web App
-A smart Python-based backend service that connects to a Large Language Model (LLM) API to instantly distill lengthy text documents into structured bulleted insights.
+import os
+import openai
 
-## 🛠️ Tech Stack
-* **Language:** Python 3
-* **AI Integration:** OpenAI API (`gpt-3.5-turbo`)
-* **Libraries:** `os`, `openai`
+openai.api_key = os.environ.get("OPENAI_API_KEY")
 
-## 🚀 Future Integrations
-* Building a web frontend layout using Streamlit or HTML/CSS.
-* Deploying the server live on Vercel so users can test it globally.
+def summarize_text(long_text):
+    print("Sending text to AI model...")
+    
+    response = openai.ChatCompletion.create(
+        model="gpt-3.5-turbo",
+        messages=[
+            {"role": "system", "content": "You are a professional assistant. Summarize the text in 3 bullet points."},
+            {"role": "user", "content": long_text}
+        ]
+    )
+    return response.choices.message['content']
+
 
